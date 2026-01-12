@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- HERO SECTION -->
+<div class="p-5 mb-4 rounded-3 shadow-sm card-glass">
+    <div class="container-fluid py-5 text-center">
+        <h1 class="display-5 fw-bold text-primary">
+            Selamat Datang di Travel Bus
+        </h1>
+        <p class="fs-5 mt-3" style="color: white;">
+            Temukan rute travel bus terbaik dengan mudah, cepat, dan aman.
+        </p>
+        <a href="/" class="btn btn-primary btn-lg mt-3">
+            Lihat Jadwal Bus
+        </a>
+    </div>
+</div>
+
+<!-- FITUR SECTION -->
+<div class="row text-center">
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">🚍 Banyak Rute</h5>
+                <p class="card-text">
+                    Tersedia berbagai pilihan rute travel bus antar kota.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">⏰ Jadwal Fleksibel</h5>
+                <p class="card-text">
+                    Jadwal keberangkatan tersedia setiap hari.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">💺 Booking Mudah</h5>
+                <p class="card-text">
+                    Pesan tiket travel bus dengan cepat dan praktis.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- INFO SECTION -->
+<div class="mt-5 text-center text-muted">
+    <p class="fs-5 mt-3" style="color: white;">
+        Aplikasi ini menggunakan <b>API Publik JSONPlaceholder</b>
+        sebagai simulasi data travel bus.
+    </p>
+</div>
+{% endblock %}

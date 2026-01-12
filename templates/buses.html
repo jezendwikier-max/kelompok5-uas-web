@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mb-4 text-center">
+    <h2 class="fw-bold text-primary">
+        Daftar Layanan Travel Bus
+    </h2>
+    <p class="text-muted">
+        Berikut adalah daftar rute dan layanan bus yang tersedia
+    </p>
+</div>
+
+<div class="row">
+    {% for bus in buses[:6] %}
+    <div class="col-md-4 mb-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">
+                    🚌 Bus {{ bus.id }}
+                </h5>
+
+                <p class="card-text text-muted">
+                    Bus {{ bus.id }} merupakan layanan travel bus
+                    yang melayani perjalanan antar kota dengan rute utama:
+                </p>
+
+                <!-- DESKRIPSI BERDASARKAN TITLE -->
+                <p class="card-text">
+                    <strong>Rute Perjalanan:</strong><br>
+                     {% if bus.id % 6 == 1 %}
+        Jakarta → Bandung
+    {% elif bus.id % 6 == 2 %}
+        Bandung → Yogyakarta
+    {% elif bus.id % 6 == 3 %}
+        Surabaya → Malang
+    {% elif bus.id % 6 == 4 %}
+        Semarang → Solo
+    {% elif bus.id % 6 == 5 %}
+        Medan → Pekanbaru
+    {% else %}
+        Denpasar → Lombok
+    {% endif %}
+                </p>
+
+                <p class="card-text text-muted">
+                    Bus ini dilengkapi dengan fasilitas standar seperti
+                    kursi nyaman, pendingin udara, dan layanan perjalanan
+                    yang aman serta tepat waktu.
+                </p>
+
+                <a href="/bus/{{ bus.id }}" class="btn btn-primary btn-sm">
+                    Lihat Detail Rute
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

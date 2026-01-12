@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h3 class="mb-4">Detail Rute Bus</h3>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">Bus ID: {{ bus.id }}</h5>
+        <p><b>Judul Rute:</b></p>
+        {% if bus.id % 6 == 1 %}
+        Jakarta → Bandung
+        {% elif bus.id % 6 == 2 %}
+        Bandung → Yogyakarta
+        {% elif bus.id % 6 == 3 %}
+        Surabaya → Malang
+        {% elif bus.id % 6 == 4 %}
+        Semarang → Solo
+        {% elif bus.id % 6 == 5 %}
+        Medan → Pekanbaru
+        {% else %}
+        Denpasar → Lombok
+        {% endif %}
+
+        <p><b>Deskripsi Rute:</b></p>
+        <p>Bus ini dilengkapi dengan fasilitas standar seperti kursi nyaman, pendingin udara, dan layanan perjalanan yang aman serta tepat waktu.</p>
+
+        <hr>
+
+        <form action="/cart/add/{{ bus.id }}" method="POST">
+            <div class="mb-3" style="max-width: 200px;">
+                <label for="quantity" class="form-label"><b>Jumlah Tiket:</b></label>
+                <input type="number" name="quantity" id="quantity" class="form-control" value="1" min="1" max="10" required>
+            </div>
+
+            <div class="mt-4">
+                <a href="/" class="btn btn-secondary">Kembali</a>
+                <button type="submit" class="btn btn-success">
+                    Tambah ke Keranjang
+                </button>
+            </div>
+        </form>
+        </div>
+</div>
+{% endblock %}
